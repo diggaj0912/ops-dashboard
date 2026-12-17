@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morning check: service usage</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Morning check</h1>
+      <p class="sub" id="asof">Loading…</p>
+    </div>
+    <a href="#data-notes" class="notes-link" id="notes-link" hidden></a>
+  </header>
+
+  <form class="filters" id="filters" onsubmit="return false">
+    <fieldset class="presets" aria-label="Date range">
+      <button type="button" data-days="7">Last 7 days</button>
+      <button type="button" data-days="14">Last 14 days</button>
+      <button type="button" data-days="30">Last 30 days</button>
+      <label>From <input type="date" id="from"></label>
+      <label>To <input type="date" id="to"></label>
+    </fieldset>
+    <label class="search">
+      <span class="visually-hidden">Search services and alerts</span>
+      <input type="search" id="q" placeholder="Search: a service, or “latency”, “cost”…" autocomplete="off">
+    </label>
+    <div class="chips" id="chips" role="group" aria-label="Services"></div>
+  </form>
+
+  <p class="error" id="error" role="alert" hidden></p>
+
+  <main id="main">
+    <section class="attention" aria-labelledby="attention-title">
+      <h2 id="attention-title" class="hero"><span id="attention-count">–</span> <span id="attention-label"></span></h2>
+      <p class="sub" id="period-label"></p>
+      <ol class="cards" id="cards"></ol>
+    </section>
+
+    <section class="tiles" id="tiles" aria-label="Headline numbers"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="chart-title">Daily error rate</h2>
+        <div class="metric-toggle" role="radiogroup" aria-label="Chart metric" id="metric-toggle">
+          <button type="button" role="radio" data-metric="errorRate">Error rate</button>
+          <button type="button" role="radio" data-metric="p95">p95 latency</button>
+          <button type="button" role="radio" data-metric="requests">Requests</button>
+          <button type="button" role="radio" data-metric="cost">Spend</button>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="chart" id="chart"></div>
+      <p class="sub" id="chart-note"></p>
+      <details>
+        <summary>Show the numbers as a table</summary>
+        <div class="table-wrap" id="chart-table"></div>
+      </details>
+    </section>
+
+    <section class="panel">
+      <h2>Services</h2>
+      <p class="sub">Last 7 days of the range against the 7 before. Click a service to look at it alone.</p>
+      <div class="table-wrap"><table class="services" id="services"></table></div>
+    </section>
+
+    <section class="panel" id="data-notes">
+      <h2>Data notes</h2>
+      <p class="sub" id="dq-summary"></p>
+      <ul class="dq" id="dq"></ul>
+    </section>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="status" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

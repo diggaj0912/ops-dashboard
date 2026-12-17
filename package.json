@@ -1,0 +1,12 @@
+{
+  "name": "morning-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A first-thing-in-the-morning page for 30 days of service usage data.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
